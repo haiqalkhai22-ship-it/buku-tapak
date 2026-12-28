@@ -20,13 +20,11 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;max-width:640px;margin-inline:auto;padding:0 14px 90px}
 h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;margin:0}
-header{padding:18px 0 10px;border-bottom:4px solid var(--acc);margin-bottom:14px;display:flex;align-items:center;gap:12px}
-h1{font-size:30px;letter-spacing:.2px;line-height:1.1}
+header{padding:18px 0 10px;border-bottom:4px solid var(--acc);margin-bottom:14px}
+h1{font-size:30px;letter-spacing:.2px}
 header p{margin:2px 0 0;color:var(--mut);font-size:14px}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-inline:4px}
-nav::-webkit-scrollbar{display:none}
-nav button{flex:1 0 auto;min-width:54px;border:0;background:none;color:var(--mut);padding:8px 6px 7px;font:600 11px Barlow,sans-serif;border-top:3px solid transparent;display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap}
-nav button svg{width:21px;height:21px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:13px 4px;font:600 15px Barlow,sans-serif;border-top:3px solid transparent}
 nav button[aria-selected="true"]{color:var(--ink);border-top-color:var(--acc)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
 .card h2{font-size:20px;margin-bottom:8px}
@@ -36,10 +34,10 @@ input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visib
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btn{width:100%;margin-top:12px;padding:12px;border:0;border-radius:6px;background:var(--pri);color:var(--onpri);font:600 16px Barlow,sans-serif}
 .btn.sec{background:none;color:var(--ink);border:1px solid var(--line)}
-.btn:disabled{opacity:.6}
 .x{border:0;background:none;color:var(--bad);font-size:14px;padding:4px 0}
 .item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .item:last-child{border:0}
+
 .activity-row{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .activity-row:last-child{border-bottom:0}
 .activity-text{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -50,6 +48,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visib
 .activity-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:14px 0}
 .activity-stats strong{display:block;font-size:24px}
 .activity-stats span{font-size:13px;color:var(--mut)}
+
 .item b{font-weight:600}
 .m{color:var(--mut);font-size:14px}
 .bar{height:6px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
@@ -73,7 +72,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 td:first-child,th:first-child{text-align:left}
 th{font-weight:600;color:var(--mut);font-size:13px}
-.hide{display:none!important}
+.hide{display:none}
+
 .row2{display:flex;gap:8px}.row2 input{flex:1}
 .ths{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .th{position:relative}.pi{width:76px;height:76px;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:var(--bg);display:block}
@@ -82,36 +82,51 @@ th{font-weight:600;color:var(--mut);font-size:13px}
 #ov img{max-width:96%;max-height:92%}
 #ov.hide{display:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chip{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 14px;border-radius:20px;font:600 15px Barlow,sans-serif}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 14px;border-radius:20px;font:600 15px Barlow,sans-serif}
 .chip.on{background:var(--acc);border-color:var(--acc);color:#1d2a33}
 .qp{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-#dlg,#xdlg,#tdlg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:25;display:flex;align-items:center;justify-content:center;padding:20px}
-#dlg.hide,#xdlg.hide,#tdlg.hide{display:none}
+#dlg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:25;display:flex;align-items:center;justify-content:center;padding:20px}
+#dlg.hide{display:none}
 #dlg .box{background:var(--card);border-radius:10px;padding:18px;max-width:420px;width:100%}
-#xdlg .box,#tdlg .box{background:var(--card);border-radius:10px;padding:18px;max-width:460px;width:100%;max-height:92vh;overflow:auto}
 #dlg p{margin:0 0 4px;font-size:17px}
-#tdlg textarea{font-size:14px}
 .neg{color:var(--bad)}.item[data-sp]{cursor:pointer}
 .wk summary .m{font-weight:400}
 small{font-weight:400;opacity:.8}
+.chip{display:inline-flex;align-items:center}
 .av{width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--line);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font:700 15px Barlow,sans-serif;flex:none;margin:-4px 8px -4px -8px}
 .av.big{width:60px;height:60px;font-size:24px;margin:0}
-.av.sm{width:26px;height:26px;font-size:12px;margin:0 8px 0 0;vertical-align:middle}
-.phd{display:flex;gap:12px;align-items:center}.phd h3{margin:0}
+.phd{display:flex;gap:12px;align-items:center}
+.phd h3{margin:0}
+label.avl{display:block;margin:0;cursor:pointer}
 label.avl2{display:flex;align-items:center;gap:8px;margin:10px 0 0;cursor:pointer}
 label.avl2 .av{margin:0}
 #avnew{display:inline-flex}
+.av.sm{width:26px;height:26px;font-size:12px;margin:0 8px 0 0;vertical-align:middle}
+.avl2{display:flex;align-items:center;gap:8px;margin:10px 0 0}
+.avl2 .av{margin:0}
+label.avc{display:flex;margin:0;cursor:pointer}
 label.lnk{display:inline;margin:0 0 0 auto;color:var(--acc);font-size:14px;text-decoration:underline;cursor:pointer}
 .m label.lnk{margin:0}
 .avb{background:none;border:0;padding:0;cursor:pointer;display:flex}
+#toast{pointer-events:none;z-index:60}
 #cn{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:14px;right:14px;color:#fff;text-align:center;font:600 16px Barlow,sans-serif;text-shadow:0 1px 3px #000;pointer-events:none}
 #cfb{text-align:center;padding:8px;background:#000}
 label.lnk3{display:inline;margin:0;color:#f2b705;text-decoration:underline;font-size:14px;cursor:pointer}
+#tdlg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:25;display:flex;align-items:center;justify-content:center;padding:20px}
+#tdlg.hide{display:none}
+#tdlg .box{background:var(--card);border-radius:10px;padding:18px;max-width:460px;width:100%;max-height:92vh;overflow:auto}
+#tdlg textarea{font-size:14px}
 .row2 .dn{width:52px;margin:0;padding:0;font-size:22px;flex:none}
 .tb td,.tb th{padding:7px 4px;font-size:14px}
 .tb td:first-child{white-space:normal}
+header{display:flex;align-items:center;gap:12px}
+header h1{line-height:1.1}
 .logo{width:46px;height:46px;border-radius:12px;background:var(--acc);color:#1d2a33;display:flex;align-items:center;justify-content:center;flex:none}
 .logo svg{width:28px;height:28px}
+nav{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-inline:4px}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:1 0 auto;min-width:54px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 6px 7px;font:600 11px Barlow,sans-serif;white-space:nowrap}
+nav button svg{width:21px;height:21px}
 .ml-grp{border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-top:10px;background:var(--bg)}
 .ml-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .ml-title{font:700 16px/1.25 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--ink)}
@@ -119,36 +134,52 @@ label.lnk3{display:inline;margin:0;color:#f2b705;text-decoration:underline;font-
 .ml-qty{font:700 17px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--pri);white-space:nowrap;text-align:right}
 .ml-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 .ml-pill{font-size:12px;padding:2px 8px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
-.hero h2{font-size:25px;line-height:1.15}.hero p{margin:6px 0 0}
+.hero h2{font-size:25px;line-height:1.15}
+.hero p{margin:6px 0 0}
 .dchip{display:inline-block;font:600 12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.5px;background:var(--card);border:1px solid var(--line);padding:6px 10px;border-radius:8px;margin-top:10px}
 .qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
 .qa button{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 2px;color:var(--ink);font:600 12px Barlow,sans-serif}
 .qa svg{width:24px;height:24px;color:var(--pri)}
 .kg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .kpi{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);font-family:Barlow,sans-serif;min-width:0}
-.kpi .ki{color:var(--pri);margin-bottom:4px}.kpi .ki svg{width:26px;height:26px}
+.kpi .ki{color:var(--pri);margin-bottom:4px}
+.kpi .ki svg{width:26px;height:26px}
 .kpi .kl{font-size:13px;color:var(--mut);font-weight:600}
 .kpi .kv{font:700 30px/1.1 "Barlow Semi Condensed",Barlow,sans-serif}
 .kpi .kv.sm{font:600 15px/1.35 Barlow,sans-serif}
 .kpi .ks{font-size:12px;color:var(--mut)}
-.kpi.warn{border-color:var(--bad)}.kpi.warn .ks{color:var(--bad)}
+.kpi.warn{border-color:var(--bad)}
+.kpi.warn .ks{color:var(--bad)}
 .pr{display:flex;flex-wrap:wrap;gap:8px}
+#xdlg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:25;display:flex;align-items:center;justify-content:center;padding:20px}
+#xdlg.hide{display:none}
+#xdlg .box{background:var(--card);border-radius:10px;padding:18px;max-width:460px;width:100%;max-height:92vh;overflow:auto}
+.btn:disabled{opacity:.6}
 #cam{position:fixed;inset:0;background:#000;z-index:40;display:flex;flex-direction:column}
 #cam.hide{display:none}
 #cam video{flex:1;min-height:0;width:100%;object-fit:cover;background:#000}
 .cbar{display:flex;gap:10px;padding:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));background:#000}
-.cbar .btn{margin:0;flex:1}.cbar #cshot{flex:2;background:#f2b705;color:#1d2a33}.cbar .btn.sec{background:none;color:#fff;border-color:#777}
+.cbar .btn{margin:0;flex:1}
+.cbar #cshot{flex:2;background:#f2b705;color:#1d2a33}
+.cbar .btn.sec{background:none;color:#fff;border-color:#777}
 .fl{display:block;text-align:center;cursor:pointer}
-.fm{white-space:pre-line;font-size:14px;color:var(--mut);padding:6px 0}.fm b{color:var(--ink)}
+.rr{display:grid;grid-template-columns:1fr 78px 78px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.rr .x{display:block;padding:0;font-size:12px}
+.fm{white-space:pre-line;font-size:14px;color:var(--mut);padding:6px 0}
+.fm b{color:var(--ink)}
 .in{border:0;padding:0;margin:8px 0 0;background:none}.in summary{font:600 15px Barlow,sans-serif;padding:8px 0;border:0!important;margin:0!important}
 .ok strong{color:var(--ok)}.bad strong{color:var(--bad)}
+.note{font-size:13px;color:var(--mut);margin:0 0 12px}
+nav button{font-size:14px}
 .bar2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .bar2 span{flex:1;min-width:120px}.bar2 .btn{width:auto;margin:0;padding:6px 12px;font-size:14px}
-#toast{position:fixed;left:14px;right:14px;bottom:76px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:60;text-align:center;font-size:15px;pointer-events:none}
+#toast{position:fixed;left:14px;right:14px;bottom:76px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:30;text-align:center;font-size:15px}
 #toast.hide{display:none}
+
+/* Inventory visual dashboard */
 .stock-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .stock-card{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
-.stock-card summary{padding:0;list-style:none;scroll-margin-top:12px}
+.stock-card summary{padding:0;list-style:none}
 .stock-card summary::-webkit-details-marker{display:none}
 .stock-photo{width:100%;aspect-ratio:5/4;object-fit:cover;display:block;background:var(--line)}
 .stock-no-photo{width:100%;aspect-ratio:5/4;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--mut)}
@@ -163,7 +194,10 @@ label.lnk3{display:inline;margin:0;color:#f2b705;text-decoration:underline;font-
 .stock-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 4px;margin:10px 0}
 .stock-metrics strong{display:block;font:700 18px "Barlow Semi Condensed",sans-serif}
 .stock-metrics span{font-size:11px;color:var(--mut)}
-@media(max-width:360px){.stock-grid{gap:7px}.stock-card-body{padding:8px}.stock-card-name{font-size:15px}.stock-out-form{padding:10px}.stock-out-form .stock-preview strong{font-size:16px}}
+.stock-card[open]{grid-column:1/-1}
+.stock-card[open] .stock-photo,.stock-card[open] .stock-no-photo{aspect-ratio:16/7}
+
+/* Quick stock-out + construction photo header */
 .stock-hero{position:relative;isolation:isolate;overflow:hidden;min-height:132px;border-radius:13px;margin:10px 0 14px;padding:17px 15px;display:flex;flex-direction:column;justify-content:flex-end;background:#17232d url('stock-site-bg.jpg') center 48%/cover no-repeat;border:1px solid #42515e;color:#fff}
 .stock-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,16,23,.88),rgba(8,16,23,.45)),linear-gradient(0deg,rgba(8,16,23,.65),transparent)}
 .stock-hero strong{font:700 23px/1.15 'Barlow Semi Condensed',sans-serif;letter-spacing:.2px}
@@ -178,10 +212,10 @@ label.lnk3{display:inline;margin:0;color:#f2b705;text-decoration:underline;font-
 .stock-out-form .stock-preview strong{display:block;font:700 18px 'Barlow Semi Condensed',sans-serif}
 .stock-out-form .stock-preview .after{color:#65d59a}
 .stock-out-form .btn{background:#f2b705;color:#1d2a33;font-weight:700}
-.stock-card[open]{grid-column:1/-1}
-.stock-card[open] .stock-photo,.stock-card[open] .stock-no-photo{aspect-ratio:16/7}
-.hist-edit{margin-top:8px;padding:10px;border:1px dashed var(--line);border-radius:8px;background:var(--card)}
-#authLoading{position:fixed;inset:0;z-index:110;background:var(--bg);display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;font-weight:600;color:var(--mut)}
+.stock-card summary{scroll-margin-top:12px}
+@media(max-width:360px){.stock-out-form{padding:10px}.stock-out-form .stock-preview strong{font-size:16px}}
+
+/* ConstructionOS account gate */
 #authGate{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:22px;overflow:auto}
 #authGate.hide{display:none}
 #authGate .auth-card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 16px 45px rgba(0,0,0,.16)}
@@ -203,10 +237,9 @@ label.lnk3{display:inline;margin:0;color:#f2b705;text-decoration:underline;font-
 </head>
 <body>
 <header><span class="logo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M2 17h20v2H2z"/><path d="M12 9v8"/></svg></span><div><h1>ConstructionOS</h1><p>Construction Site Management</p></div></header>
-<div id="bar" class="bar2 hide"></div>
-<main id="app" class="hide"></main>
-<div id="authLoading"><span class="logo" style="width:48px;height:48px;font-size:24px">🏗️</span><span>Memuatkan ConstructionOS...</span></div>
-<div id="authGate" class="hide">
+<div id="bar" class="bar2"></div>
+<main id="app"></main>
+<div id="authGate">
  <div class="auth-card">
   <div class="auth-brand"><span class="logo">🏗️</span><div><h2>ConstructionOS</h2><p>Commercial Edition · Malaysia</p></div></div>
   <div id="authConfigNote" class="auth-msg"></div>
@@ -219,171 +252,4 @@ label.lnk3{display:inline;margin:0;color:#f2b705;text-decoration:underline;font-
   </form>
   <button type="button" id="authForgot" class="auth-link">Lupa password?</button>
   <div id="authMessage" class="auth-msg" aria-live="polite"></div>
-  <div class="auth-small">Akaun anda menyimpan rekod secara berasingan. Jangan kongsi kata laluan dengan orang lain.</div>
- </div>
-</div>
-<div id="dlg" class="hide"><div class="box"><p id="dm"></p><div class="row"><button class="btn sec" id="dno">Batal</button><button class="btn" id="dyes" style="background:var(--bad);color:#fff">Ya, teruskan</button></div></div></div>
-<div id="xdlg" class="hide"><div class="box"><h2>Export Rekod Pekerja</h2><div class="m">PDF: pilih seorang pekerja untuk satu fail PDF. Excel: semua kad pekerja dalam satu workbook.</div>
-<label>Bulan</label><input type="month" id="xm">
-<label>Pekerja untuk PDF</label><select id="xworker"></select>
-<label>Nama syarikat (atas kad)</label><input id="xco">
-<label>Project No</label><input id="xpj" placeholder="Cth: Q2524">
-<label>Teks undang-undang pekerja (satu baris satu ayat)</label><textarea id="xru" rows="6" style="font-size:12px"></textarea>
-<div class="row"><button class="btn sec" id="xclose">Batal</button><button class="btn sec" id="xpdf">Export PDF</button><button class="btn" id="xgo">Export Excel</button></div></div></div>
-<div id="tdlg" class="hide"><div class="box"><h2>Tetapan team</h2><div class="m" id="tstat"></div>
-<label>Config Firebase (tampal dari Firebase console)</label><textarea id="tcfg" rows="5" placeholder='const firebaseConfig = { apiKey: "...", projectId: "...", ... };'></textarea>
-<label>Kod team (sama untuk semua ahli)</label><div class="row2"><input id="tcode" autocomplete="off"><button class="btn sec" id="tgen" style="margin:0;width:auto;padding:0 14px">Jana</button></div>
-<button class="btn" id="tsave">Simpan dan sambung</button>
-<button class="btn sec" id="tlink">Hantar link jemputan</button>
-<label>Atau tampal link jemputan dari ketua team</label><div class="row2"><input id="tjoin" placeholder="https://...#join=..."><button class="btn sec" id="tjoinbtn" style="margin:0;width:auto;padding:0 14px">Sambung</button></div>
-<div class="row"><button class="btn sec" id="toff">Putuskan</button><button class="btn sec" id="tclose">Tutup</button></div></div></div>
-<div id="cam" class="hide"><video id="cv" autoplay playsinline muted></video><div id="cn"></div><div id="cfb"><label class="lnk3">Tak jadi? Guna kamera telefon<input type="file" accept="image/*" capture="environment" hidden id="camfile"></label></div><div class="cbar"><button class="btn sec" id="cx">Tutup</button><button class="btn" id="cshot">Ambil gambar</button><button class="btn sec" id="cflip">Tukar</button></div></div>
-<div id="ov" class="hide"><img alt="gambar"></div>
-<nav role="tablist" class="hide">
-<button role="tab" data-t="dash"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Utama</span></button>
-<button role="tab" data-t="kerja"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg><span>Kerja</span></button>
-<button role="tab" data-t="aktiviti"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Aktiviti</span></button>
-<button role="tab" data-t="pekerja"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/><path d="M16 3.1a4 4 0 0 1 0 7.8M22 21v-2a4 4 0 0 0-3-3.9"/></svg><span>Pekerja</span></button>
-<button role="tab" data-t="bahan"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h4"/></svg><span>Bahan</span></button>
-<button role="tab" data-t="stok"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Stok</span></button>
-<button role="tab" data-t="do"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg><span>Rekod DO</span></button>
-<button role="tab" data-t="material"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg><span>Material</span></button>
-<button role="tab" data-t="lapor"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17V9M13 17V5M18 17v-6"/></svg><span>Laporan</span></button>
-</nav>
-<script>
-const $=s=>document.querySelector(s);
-const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const fmt=(n,d=2)=>(+n).toLocaleString("ms-MY",{maximumFractionDigits:d});
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-const b64d=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");return decodeURIComponent(escape(atob(s+"=".repeat((4-s.length%4)%4))))};
-function joinFrom(txt){try{const m=String(txt).match(/#?join=([A-Za-z0-9_-]+)/);if(!m)return false;const o=JSON.parse(b64d(m[1]));if(o&&o.c&&o.c.apiKey&&o.t){localStorage.setItem("bt_cfg",JSON.stringify(o.c));localStorage.setItem("bt_team",o.t);return true}}catch(e){}return false}
-try{if(location.hash.indexOf("join=")>-1){joinFrom(location.hash);history.replaceState(null,"",location.pathname+location.search)}}catch(e){}
-const COL=["works","workers","mats","people","stock","activities","dos","matlogs"];
-const CFG=window.BT_CONFIG||{};
-const FBC=CFG.firebase||null;
-let activeUser=null, activeStorageKey=null, FB=null, fbUnsubs=[], later=false, deferredInstall=null, authMode="login", authReady=false;
-let S={works:[],workers:[],mats:[],people:[],stock:[],activities:[],dos:[],matlogs:[]};
-const emptyState=()=>({works:[],workers:[],mats:[],people:[],stock:[],activities:[],dos:[],matlogs:[]});
-function loadLocalState(key){try{const raw=localStorage.getItem(key);if(!raw)return false;const o=JSON.parse(raw);S=Object.assign(emptyState(),o);return true}catch(e){S=emptyState();return false}}
-const save=()=>{try{if(activeStorageKey)localStorage.setItem(activeStorageKey,JSON.stringify(S))}catch(e){toast("Storan peranti hampir penuh. Buat export/backup rekod.")}};
-let tab=(()=>{try{const t=localStorage.getItem("bt_tab");if(t==="beban")return"material";return["dash","kerja","aktiviti","pekerja","bahan","stok","do","material","lapor"].includes(t)?t:"dash"}catch(e){return"dash"}})();
-let tt;function toast(m){let e=$("#toast");if(!e){e=document.createElement("div");e.id="toast";document.body.appendChild(e)}e.textContent=m;e.className="";clearTimeout(tt);tt=setTimeout(()=>e.className="hide",4000)}
-function put(c,o){const i=S[c].findIndex(x=>x.id===o.id);if(i>-1)S[c][i]=o;else S[c].push(o);save();
- if(FB)FB.ref(c).doc(o.id).set(JSON.parse(JSON.stringify(o))).catch(()=>{if(navigator.onLine)toast("Sync gagal. Data masih disimpan pada peranti ini.")})}
-function rem(c,id){S[c]=S[c].filter(x=>x.id!==id);save();if(FB)FB.ref(c).doc(id).delete().catch(()=>{if(navigator.onLine)toast("Gagal sync pemadaman. Semak sambungan internet.")})}
-const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
-
-/* ---------- Gambar ---------- */
-const idb=new Promise(r=>{setTimeout(()=>r(null),4000);try{const q=indexedDB.open("bt",1);q.onupgradeneeded=()=>q.result.createObjectStore("ph");q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
-async function idbp(m,k,v){const d=await idb;if(!d)return null;return new Promise(r=>{setTimeout(()=>r(null),5000);try{const s=d.transaction("ph",m==="get"?"readonly":"readwrite").objectStore("ph");const q=m==="get"?s.get(k):m==="put"?s.put(v,k):s.delete(k);q.onsuccess=()=>r(q.result===undefined?0:q.result);q.onerror=()=>r(null)}catch(e){r(null)}})}
-async function shrink(f){
- const b=await createImageBitmap(f);let max=1280,q=.72,blob;
- for(let i=0;i<5;i++){const s=Math.min(1,max/Math.max(b.width,b.height));const c=document.createElement("canvas");c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext("2d").drawImage(b,0,0,c.width,c.height);
-  blob=await new Promise(r=>c.toBlob(r,"image/jpeg",q));if(blob.size<=600000)break;max*=.8;q*=.06}
- return blob}
-const blobData=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
-const pref=r=>r.includes(":")?r:"l:"+r;
-async function putPhoto(b){
- const id=uid();const ok=await idbp("put",id,b);
- if(FB){try{await FB.photos.doc(id).set({d:await blobData(b)});return "c:"+id}catch(e){toast("Gambar disimpan pada peranti ini sahaja (gagal ke team).")}}
- if(ok===null){urls[id]=URL.createObjectURL(b);toast("Gambar hanya disimpan sementara (simpanan telefon tak tersedia).")}return "l:"+id}
-function rp(id){const r=pref(id),k=r.slice(2);idbp("del",k);if(r[0]==="c"&&FB)FB.photos.doc(k).delete().catch(()=>{})}
-const urls={};
-function loadThumbs(){[...document.querySelectorAll("img[data-ph]:not([src])")].filter(i=>!i.closest("details.wk:not([open])")).forEach(async i=>{
- const r=pref(i.dataset.ph),id=r.slice(2);if(urls[id]){i.src=urls[id];return}
- const b=await idbp("get",id);if(b){urls[id]=URL.createObjectURL(b);i.src=urls[id];return}
- if(r[0]==="c"&&FB){try{const d=await FB.photos.doc(id).get();if(d.exists){const u=d.data().d;urls[id]=u;i.src=u;fetch(u).then(x=>x.blob()).then(x=>idbp("put",id,x))}}catch(e){}}})}
-const pend={n:[],p:[],av:""},colOf=k=>k==="w"?"works":"workers";
-function getList(kind,owner){if(kind==="n"||kind==="p")return pend[kind];const o=S[colOf(kind)].find(x=>x.id===owner);return o?o.ph:[]}
-const thumbs=(kind,owner)=>getList(kind,owner).map(id=>`<span class="th"><img class="pi" loading="lazy" data-ph="${id}"${phSrc(id)?` src="${phSrc(id)}"`:""} alt="gambar"><button class="rm" data-rm="${kind}:${owner}:${id}" aria-label="Buang gambar">×</button></span>`).join("");
-const phBox=(kind,owner)=>`<div class="ths" id="ph-${kind}-${owner}">${thumbs(kind,owner)}</div><div class="row"><button class="btn sec fl" data-cam="add:${kind}:${owner}">📷 Ambil gambar</button><label class="btn sec fl">Galeri<input type="file" accept="image/*" multiple hidden data-add="${kind}:${owner}"></label></div>`;
-function refreshPh(kind,owner){const e=document.getElementById(`ph-${kind}-${owner}`);if(e){e.innerHTML=thumbs(kind,owner);loadThumbs()}}
-
-/* ---------- Account and Loading ---------- */
-function hideLoading(){const l=$("#authLoading");if(l)l.classList.add("hide")}
-function setBar(){
- const ios=/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia("(display-mode: standalone)").matches;
- const st=activeUser?activeUser.email:"Belum log masuk";
- $("#bar").innerHTML=`<span id="accountInfo" title="${esc(st)}">${esc(st)}</span><button class="btn sec" id="xl">Export</button><button class="btn sec" id="acct">Akaun / Log keluar</button>`+(deferredInstall?`<button class="btn" id="inst">Install app</button>`:"")+(ios?`<div class="m" style="flex-basis:100%">Untuk install di iPhone: tekan Share, kemudian Add to Home Screen.</div>`:"");
-}
-function authMessage(msg,kind=""){const e=$("#authMessage");if(e){e.textContent=msg||"";e.className="auth-msg"+(kind?" "+kind:"")}}
-function setAuthMode(mode){authMode=mode;$("#authLoginTab").classList.toggle("active",mode==="login");$("#authRegisterTab").classList.toggle("active",mode==="register");$("#authConfirm").classList.toggle("hide",mode!=="register");$("#authConfirmLabel").classList.toggle("hide",mode!=="register");$("#authSubmit").textContent=mode==="register"?"Daftar akaun":"Log masuk";$("#authForgot").classList.toggle("hide",mode!=="login");$("#authPassword").autocomplete=mode==="register"?"new-password":"current-password";authMessage("")}
-function showAuth(message=""){ hideLoading();$("#authGate").classList.remove("hide");$("#app").classList.add("hide");$("nav").classList.add("hide");$("#bar").classList.add("hide");if(message)authMessage(message,"error") }
-function showApp(){ hideLoading();$("#authGate").classList.add("hide");$("#app").classList.remove("hide");$("nav").classList.remove("hide");$("#bar").classList.remove("hide");setBar();render() }
-async function handleAuthSubmit(e){e.preventDefault();if(!window.firebase||!firebase.auth){authMessage("Firebase belum dikonfigurasi. Lengkapkan config.js dahulu.","error");return}const email=$("#authEmail").value.trim(),password=$("#authPassword").value;if(!email||password.length<6){authMessage("Masukkan email dan password sekurang-kurangnya 6 aksara.","error");return}const b=$("#authSubmit");b.disabled=true;try{if(authMode==="register"){if(password!==$("#authConfirm").value)throw new Error("Password tidak sepadan.");await firebase.auth().createUserWithEmailAndPassword(email,password);authMessage("Akaun berjaya didaftarkan.","ok")}else{await firebase.auth().signInWithEmailAndPassword(email,password)}}catch(err){authMessage(authError(err),"error")}finally{b.disabled=false}}
-function authError(e){const c=e&&e.code||"";return ({"auth/email-already-in-use":"Email ini sudah berdaftar.","auth/invalid-email":"Format email tidak sah.","auth/weak-password":"Password terlalu lemah. Gunakan sekurang-kurangnya 6 aksara.","auth/user-not-found":"Akaun tidak dijumpai.","auth/wrong-password":"Password tidak betul.","auth/invalid-credential":"Email atau password tidak betul.","auth/too-many-requests":"Terlalu banyak percubaan. Cuba lagi kemudian.","auth/network-request-failed":"Masalah internet. Cuba lagi.","auth/operation-not-allowed":"Email/Password belum diaktifkan dalam Firebase."})[c]||e.message||"Tidak berjaya. Cuba lagi."}
-async function resetPassword(){const email=$("#authEmail").value.trim();if(!email){authMessage("Masukkan email dahulu, kemudian tekan Lupa password.","error");return}try{await firebase.auth().sendPasswordResetEmail(email);authMessage("Link reset password dihantar ke email.","ok")}catch(e){authMessage(authError(e),"error")}}
-function detachListeners(){fbUnsubs.forEach(fn=>{try{fn()}catch(e){}});fbUnsubs=[]}
-function resetSessionState(){
- detachListeners();
- FB=null;activeUser=null;activeStorageKey=null;
- S=emptyState();
- pend.n=[];pend.p=[];pend.av="";
- openW.clear();
- selP=null;
- Object.keys(urls).forEach(k=>{try{if(String(urls[k]).startsWith("blob:"))URL.revokeObjectURL(urls[k])}catch(e){}delete urls[k]});
-}
-async function activateUser(user){
- resetSessionState();
- activeUser=user;activeStorageKey="bt3_user_"+user.uid;
- if(!loadLocalState(activeStorageKey))S=emptyState();
- const fs=firebase.firestore();try{await fs.enablePersistence({synchronizeTabs:true})}catch(e){}
- const root=fs.collection("users").doc(user.uid);
- FB={ref:c=>root.collection("collections").doc(c).collection("records"),photos:root.collection("photos")};
- showApp();loadThumbs();
- COL.forEach(c=>{
-  const unsub=FB.ref(c).onSnapshot(s=>{
-   if(!activeUser||activeUser.uid!==user.uid)return;
-   if(s.metadata&&s.metadata.hasPendingWrites)return;
-   const remote=s.docs.map(d=>d.data());
-   S[c]=remote;if(c==="works"||c==="workers")S[c].forEach(x=>{if(!x.ph)x.ph=[]});save();softRender(c);loadThumbs();
-  },err=>{console.error(err);if(navigator.onLine)toast("Sync gagal. Semak Firestore Rules dan sambungan internet.")});
-  fbUnsubs.push(unsub);
- });
-}
-function softRender(c){
- setBar();
- if(c==="mats"){const e=$("#matlist");if(e)e.innerHTML=matList();return}
- if((c==="works"&&tab==="kerja")||(c==="activities"&&tab==="aktiviti")||((c==="workers"||c==="people")&&tab==="pekerja")||(c==="stock"&&tab==="stok")||(c==="dos"&&tab==="do")||(c==="matlogs"&&tab==="material")||tab==="dash"||tab==="lapor"){
-  const a=document.activeElement;
-  if(a&&a.matches&&a.matches("input,textarea,select")&&$("#app").contains(a)){later=true;return}
-  render()}
-}
-async function init(){
- if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
- addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;setBar()});
- addEventListener("appinstalled",()=>{deferredInstall=null;setBar()});
- $("#authLoginTab").addEventListener("click",()=>setAuthMode("login"));
- $("#authRegisterTab").addEventListener("click",()=>setAuthMode("register"));
- $("#authForm").addEventListener("submit",handleAuthSubmit);
- $("#authForgot").addEventListener("click",resetPassword);
- if(!FBC||!FBC.apiKey||!FBC.projectId||String(FBC.apiKey).includes("PASTE_")||String(FBC.projectId).includes("PASTE_")){showAuth("Firebase config belum dimasukkan. Tampal konfigurasi Web App daripada Firebase Console ke config.js sebelum login boleh digunakan.");return}
- try{
-  for(const name of ["app","auth","firestore"])await loadScript(`https://www.gstatic.com/firebasejs/10.12.2/firebase-${name}-compat.js`);
-  if(!firebase.apps.length)firebase.initializeApp(FBC);
-  authReady=true;
-  firebase.auth().onAuthStateChanged(async user=>{
-   if(user){try{await activateUser(user)}catch(e){console.error(e);showAuth("Tidak dapat memuatkan data akaun. Semak Firestore Rules.")}}
-   else{resetSessionState();showAuth()}
-  });
- }catch(e){console.error(e);showAuth("Firebase gagal dimuatkan. Semak config.js dan internet.")}
-}
-document.addEventListener("click",e=>{
- const t=e.target;
- if(t.id==="acct"){
-  if(activeUser&&confirm("Log keluar daripada ConstructionOS?")){
-   resetSessionState();
-   firebase.auth().signOut()
-    .then(()=>{if(firebase.firestore){return firebase.firestore().terminate().then(()=>firebase.firestore().clearPersistence()).catch(()=>{})}})
-    .then(()=>location.reload())
-    .catch(err=>{console.error(err);toast("Gagal log keluar. Cuba lagi.")});
-  }
-  return;
- }
-});
-init();
-</script>
-</body>
-</html>
+  <div class="auth-small">Akaun anda menyim
