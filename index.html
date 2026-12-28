@@ -194,8 +194,20 @@ nav button{font-size:14px}
 .stock-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 4px;margin:10px 0}
 .stock-metrics strong{display:block;font:700 18px "Barlow Semi Condensed",sans-serif}
 .stock-metrics span{font-size:11px;color:var(--mut)}
+.stock-search{margin-top:12px}
+.stock-filter{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.stock-filter button{border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);padding:7px 11px;font:600 13px Barlow,sans-serif}
+.stock-filter button.on{background:var(--acc);border-color:var(--acc);color:#1d2a33}
+@media(max-width:360px){.stock-grid{gap:7px}.stock-card-body{padding:8px}.stock-card-name{font-size:15px}}
+
+
+.stock-inline-form{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.stock-inline-form> b{display:block;margin-bottom:8px;font-size:15px}
+.stock-inline-form label{margin-top:8px}
+.stock-inline-form .btn{margin-top:12px}
 .stock-card[open]{grid-column:1/-1}
 .stock-card[open] .stock-photo,.stock-card[open] .stock-no-photo{aspect-ratio:16/7}
+
 
 /* Quick stock-out + construction photo header */
 .stock-hero{position:relative;isolation:isolate;overflow:hidden;min-height:132px;border-radius:13px;margin:10px 0 14px;padding:17px 15px;display:flex;flex-direction:column;justify-content:flex-end;background:#17232d url('stock-site-bg.jpg') center 48%/cover no-repeat;border:1px solid #42515e;color:#fff}
@@ -212,8 +224,11 @@ nav button{font-size:14px}
 .stock-out-form .stock-preview strong{display:block;font:700 18px 'Barlow Semi Condensed',sans-serif}
 .stock-out-form .stock-preview .after{color:#65d59a}
 .stock-out-form .btn{background:#f2b705;color:#1d2a33;font-weight:700}
+.stock-card[open]{grid-column:1/-1}
+.stock-card[open] .stock-photo,.stock-card[open] .stock-no-photo{aspect-ratio:16/7}
 .stock-card summary{scroll-margin-top:12px}
 @media(max-width:360px){.stock-out-form{padding:10px}.stock-out-form .stock-preview strong{font-size:16px}}
+
 
 /* ConstructionOS account gate */
 #authGate{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:22px;overflow:auto}
@@ -232,8 +247,10 @@ nav button{font-size:14px}
 #authGate .auth-small{font-size:12px;color:var(--mut);margin-top:14px;line-height:1.5}
 #authGate .auth-link{border:0;background:none;color:var(--pri);text-decoration:underline;padding:8px 0;font:600 14px Barlow,sans-serif}
 #accountInfo{font-size:12px;color:var(--mut);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
 </style>
 <script src="config.js"></script>
+
 </head>
 <body>
 <header><span class="logo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M2 17h20v2H2z"/><path d="M12 9v8"/></svg></span><div><h1>ConstructionOS</h1><p>Construction Site Management</p></div></header>
@@ -243,13 +260,4 @@ nav button{font-size:14px}
  <div class="auth-card">
   <div class="auth-brand"><span class="logo">🏗️</span><div><h2>ConstructionOS</h2><p>Commercial Edition · Malaysia</p></div></div>
   <div id="authConfigNote" class="auth-msg"></div>
-  <div class="auth-switch"><button type="button" id="authLoginTab" class="active">Log masuk</button><button type="button" id="authRegisterTab">Daftar akaun</button></div>
-  <form id="authForm">
-   <label>Email</label><input id="authEmail" type="email" autocomplete="email" required placeholder="nama@email.com">
-   <label>Password</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="Minimum 6 aksara">
-   <label id="authConfirmLabel" class="hide">Sahkan password</label><input id="authConfirm" class="hide" type="password" autocomplete="new-password" minlength="6" placeholder="Masukkan semula password">
-   <button class="btn" id="authSubmit" type="submit">Log masuk</button>
-  </form>
-  <button type="button" id="authForgot" class="auth-link">Lupa password?</button>
-  <div id="authMessage" class="auth-msg" aria-live="polite"></div>
-  <div class="auth-small">Akaun anda menyim
+  <div class="auth-switch"><button type="button" id="authLoginTab" class="active">Log masuk</button>
